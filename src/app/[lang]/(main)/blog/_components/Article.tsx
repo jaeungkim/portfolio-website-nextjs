@@ -18,6 +18,7 @@ export async function Article({ post }: ArticleProps) {
     <article className="md:grid md:grid-cols-4 md:items-baseline motion-safe:animate-in fade-in slide-in-from-bottom-5 duration-600 fill-mode-both">
       <LocaleLink
         href={`/blog/${post.slug}`}
+        prefetch
         className="md:col-span-3 group relative flex flex-col items-start"
       >
         <div
