@@ -35,7 +35,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "0.186.0",
     "agentation": "^3.1.2",
-    "eslint": "^10.13.0",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.1",
     "plaiceholder": "^3.0.0",
     "prettier": "3.9.10",
