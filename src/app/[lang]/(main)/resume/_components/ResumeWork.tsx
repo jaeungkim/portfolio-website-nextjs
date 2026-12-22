@@ -12,32 +12,65 @@ const E8IGHT_STACK = [
   "React",
   "Next.js",
   "Nest.js",
-  "TanStack-Query",
+  "PostgreSQL",
+  "TanStack Query",
   "Zustand",
-  "Recoil",
   "Tailwind CSS",
-  "Shadcn",
-  "Motion",
-  "D3.js",
+  "Radix UI",
   "Canvas API",
-  "Socket.io",
-  "WebRTC",
-  "Storybook",
-  "Figma",
+  "D3.js",
+  "React Flow",
+  "WebGPU",
+  "Vite",
+  "Vitest",
   "Docker",
-  "Sentry",
+  "Kubernetes",
+  "Argo CD",
+  "Jenkins",
   "AWS",
+  "Claude Code",
 ];
 
 const E8IGHT_URL = "https://e8ight.co.kr/ndx-pro/";
-const HYUNDAI_URL =
-  "https://jaeungkim.notion.site/R-D-35fc3276c40c81d7920bc177b5130845";
-const DIGITAL_TWIN_URL =
-  "https://jaeungkim.notion.site/354c3276c40c800eaf1df6aa708079cc";
-const PMIS_URL =
-  "https://jaeungkim.notion.site/NDXPRO-PMIS-1d4c3276c40c809ca6dad49c9ce5f1b4";
-const NDX_CLOUD_URL =
-  "https://jaeungkim.notion.site/NDX-CLOUD-24bc3276c40c80b4afcef5f74478cbb5";
+
+const PROJECTS = [
+  {
+    key: "aidd",
+    href: "https://jaeungkim.notion.site/423c3276c40c8153827af486c4a5d256",
+  },
+  {
+    key: "designSystem",
+    href: "https://jaeungkim.notion.site/423c3276c40c81208f74f12d6633b7f1",
+  },
+  {
+    key: "hyundai",
+    href: "https://jaeungkim.notion.site/35fc3276c40c81d7920bc177b5130845",
+  },
+  {
+    key: "naxis",
+    href: "https://jaeungkim.notion.site/434c3276c40c81bca0a5fc1a9f14154d",
+  },
+  {
+    key: "digitalTwin",
+    href: "https://jaeungkim.notion.site/354c3276c40c800eaf1df6aa708079cc",
+  },
+] as const;
+
+const PRODUCTS = [
+  {
+    key: "ndxCloud",
+    href: "https://jaeungkim.notion.site/24bc3276c40c80b4afcef5f74478cbb5",
+  },
+  {
+    key: "pmis",
+    href: "https://jaeungkim.notion.site/1d4c3276c40c809ca6dad49c9ce5f1b4",
+  },
+  { key: "viewer3d", href: undefined },
+  {
+    key: "epc",
+    href: "https://jaeungkim.notion.site/1d4c3276c40c8056a15cd797331f9d02",
+  },
+] as const;
 
 const PAST_ROLES = [
   {
@@ -77,7 +110,7 @@ export async function ResumeWork() {
   const dict = await getDictionary();
   const { sections, experience } = dict.resume;
   const e8ight = experience.e8ight;
-  const { hyundai, digitalTwin, products } = e8ight.projects;
+  const { products } = e8ight.projects;
 
   return (
     <ResumeSection
@@ -94,40 +127,33 @@ export async function ResumeWork() {
       >
         <ResumeStack items={E8IGHT_STACK} />
 
-        <div className="space-y-6">
-          <WorkProject title={e8ight.platformHeading}>
-            <ResumeBullets items={e8ight.platformBullets} />
-          </WorkProject>
+        <div className="space-y-8 pt-2">
+          {PROJECTS.map(({ key, href }) => {
+            const project = e8ight.projects[key];
 
-          <WorkProject
-            title={hyundai.title}
-            href={HYUNDAI_URL}
-            description={hyundai.description}
-          >
-            <ResumeBullets items={hyundai.bullets} />
-          </WorkProject>
-
-          <WorkProject
-            title={digitalTwin.title}
-            href={DIGITAL_TWIN_URL}
-            description={digitalTwin.description}
-          >
-            <ResumeBullets items={digitalTwin.bullets} />
-          </WorkProject>
+            return (
+              <WorkProject
+                key={key}
+                title={project.title}
+                href={href}
+                period={project.period}
+                role={project.role}
+                description={project.description}
+              >
+                <ResumeBullets items={project.bullets} />
+              </WorkProject>
+            );
+          })}
 
           <WorkProject title={products.title}>
-            <WorkProjectPart
-              title="PMIS"
-              href={PMIS_URL}
-              description={products.pmisDescription}
-              bullets={products.pmisBullets}
-            />
-            <WorkProjectPart
-              title="NDX Cloud"
-              href={NDX_CLOUD_URL}
-              description={products.ndxCloudDescription}
-              bullets={products.ndxCloudBullets}
-            />
+            {PRODUCTS.map(({ key, href }) => (
+              <WorkProjectPart
+                key={key}
+                title={products.items[key].title}
+                href={href}
+                bullets={products.items[key].bullets}
+              />
+            ))}
           </WorkProject>
         </div>
       </ResumeSectionItem>
@@ -144,6 +170,7 @@ export async function ResumeWork() {
             location={entry.location}
           >
             <ResumeStack items={role.stack} />
+            <p className="text-sm leading-relaxed">{entry.description}</p>
             <ResumeBullets items={entry.bullets} />
           </ResumeSectionItem>
         );
@@ -155,16 +182,35 @@ export async function ResumeWork() {
 interface WorkProjectProps {
   title: string;
   href?: string;
+  period?: string;
+  role?: string;
   description?: string;
   children: ReactNode;
 }
 
-function WorkProject({ title, href, description, children }: WorkProjectProps) {
+function WorkProject({
+  title,
+  href,
+  period,
+  role,
+  description,
+  children,
+}: WorkProjectProps) {
   return (
     <div className="space-y-3">
-      <h4 className="text-base font-semibold">
-        {href ? <ExternalLink href={href}>{title}</ExternalLink> : title}
-      </h4>
+      <div className="space-y-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+          <h4 className="text-base font-semibold">
+            {href ? <ExternalLink href={href}>{title}</ExternalLink> : title}
+          </h4>
+          {period && (
+            <p className="text-sm tabular-nums text-muted-foreground">
+              {period}
+            </p>
+          )}
+        </div>
+        {role && <p className="text-sm text-muted-foreground">{role}</p>}
+      </div>
       {description && <p className="text-sm leading-relaxed">{description}</p>}
       {children}
     </div>
@@ -174,24 +220,15 @@ function WorkProject({ title, href, description, children }: WorkProjectProps) {
 interface WorkProjectPartProps {
   title: string;
   href?: string;
-  description?: string;
   bullets: readonly string[];
 }
 
-function WorkProjectPart({
-  title,
-  href,
-  description,
-  bullets,
-}: WorkProjectPartProps) {
+function WorkProjectPart({ title, href, bullets }: WorkProjectPartProps) {
   return (
     <div className="space-y-1.5">
       <h5 className="text-sm font-semibold">
         {href ? <ExternalLink href={href}>{title}</ExternalLink> : title}
       </h5>
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
-      )}
       <ResumeBullets items={bullets} />
     </div>
   );
