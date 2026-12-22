@@ -3,12 +3,24 @@ import { ResumeHeader } from "@/app/[lang]/(main)/resume/_components/ResumeHeade
 import { ResumeSection } from "@/app/[lang]/(main)/resume/_components/ResumeSection";
 import { ResumeWork } from "@/app/[lang]/(main)/resume/_components/ResumeWork";
 import { ResumeSectionItem } from "@/app/[lang]/(main)/resume/_components/ResumeSectionItem";
+import { ExternalLink } from "@/app/[lang]/(main)/resume/_components/ExternalLink";
 import { ResumeStack } from "@/app/[lang]/(main)/resume/_components/ResumeStack";
 import { ResumeBullets } from "@/app/[lang]/(main)/resume/_components/ResumeBullets";
 import { getDictionary, localeAlternates } from "@/i18n/dictionaries";
 
-const LAST_UPDATED = "2026.06.30";
+const LAST_UPDATED = "2026.12.22";
 const HANDLE = "@jaeungkim";
+const GANTT_LINKS = [
+  {
+    label: "Notion",
+    href: "https://jaeungkim.notion.site/423c3276c40c81a5a4bcd2d758bae3ef",
+  },
+  { label: "GitHub", href: "https://github.com/jaeungkim/gantt-chart" },
+  {
+    label: "npm",
+    href: "https://www.npmjs.com/package/@jaeungkim/gantt-chart",
+  },
+];
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
@@ -22,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ResumePage() {
   const dict = await getDictionary();
+  const { gantt } = dict.resume.projects;
 
   return (
     <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-x-14">
@@ -41,9 +54,19 @@ export default async function ResumePage() {
           <ResumeSectionItem
             title="@jaeungkim/gantt-chart"
             href="https://gantt.jaeungkim.com"
+            period={gantt.period}
+            role={gantt.role}
           >
             <ResumeStack items={["React", "TypeScript", "Zustand", "Vite"]} />
-            <ResumeBullets items={dict.resume.projects.gantt} />
+            <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground">
+              {GANTT_LINKS.map(({ label, href }) => (
+                <ExternalLink key={label} href={href}>
+                  {label}
+                </ExternalLink>
+              ))}
+            </div>
+            <p className="text-sm leading-relaxed">{gantt.description}</p>
+            <ResumeBullets items={gantt.bullets} />
           </ResumeSectionItem>
         </ResumeSection>
 

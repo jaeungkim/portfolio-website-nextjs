@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Jaeung Kim",
-    "description": "Portfolio, resume, and travel notes of Jaeung Kim."
+    "description": "Portfolio, resume, and travel notes of Jaeung Kim, a product engineer in Seoul."
   },
   "nav": {
     "home": "Home",
@@ -15,10 +15,10 @@
   },
   "home": {
     "metaTitle": "Home",
-    "metaDescription": "Jaeung Kim, a web engineer in Seoul.",
+    "metaDescription": "Jaeung Kim, a product engineer in Seoul.",
     "greeting": "Hi, I'm Jae Kim.",
     "paragraphs": [
-      "I'm a web engineer based in Seoul. When I'm not working, I'm usually on a basketball court, out with friends, or planning my next trip, with Olivia Dean on in the background.",
+      "I'm a product engineer based in Seoul. When I'm not working, I'm usually on a basketball court, out with friends, or planning my next trip, with Olivia Dean on in the background.",
       "At work I sweat the small stuff, probably more than I should. Once I spot a bug, I can't let it go until it's fixed.",
       "This site is a bit of both: a place to try out whatever I'm curious about, and to keep photos from my trips."
     ]
@@ -36,14 +36,13 @@
   },
   "resume": {
     "metaTitle": "Resume",
-    "metaDescription": "Resume of Jaeung Kim, a web engineer in Seoul: experience, projects, and education.",
+    "metaDescription": "Resume of Jaeung Kim, a product engineer in Seoul: experience, projects, and education.",
     "name": "Jaeung (Jae) Kim",
-    "role": "Web Engineer",
+    "role": "Product Engineer",
     "photoAlt": "Jaeung (Jae) Kim",
     "intro": [
-      "Hi, I'm Jaeung Kim, a web developer with five years of experience. I'm currently building an AI ontology platform for automotive R&D, where users ask questions in natural language and trace each answer to its source.",
-      "As a frontend developer, I work with designers and backend engineers from planning onward, turning complex requirements into something simple everyone can align on.",
-      "I write code that teammates and AI tools can read at a glance, and set up AI workflows the whole team can use."
+      "When I build a web product, I start by learning what order people work in and where they get stuck. Right now I'm building an ontology-based AI platform for Hyundai Motor's R&D center, and with my team I cover everything from scoping requirements to deploying and operating it inside the client's secure network.",
+      "Frontend is my core, but when a screen alone can't solve the problem, I build the API or the internal tool too. I write code the next person can change easily, and before I hand work to an AI agent, I try to decide what it has to pass first."
     ],
     "sections": {
       "about": "About",
@@ -62,52 +61,102 @@
         "period": "Jan 2024 – Present",
         "company": "E8IGHT",
         "location": "Seoul, South Korea",
-        "role": "Senior Software Engineer | Platform Development Team",
-        "platformHeading": "Frontend platform and AI Native engineering",
-        "platformBullets": [
-          "Consolidated every product's frontend into one monorepo with shared config and dependencies, so new products start on domain work from day one",
-          "Replaced the legacy CRA build with Vite and reworked the CI pipeline, cutting build time 80% (from 10 minutes to about 2)",
-          "Stood up Sentry on internal servers to centralize frontend error monitoring and alerting across products",
-          "Architected a design system on design tokens and shared components, and rebuilt the handoff from designers to code as an AI Native workflow",
-          "Drove the team's shift to AI Native development, designing a frontend environment around subagents scoped by role, shared rules, and skills",
-          "Introduced architecture guardrails and automated verification loops for coding agents, turning recurring failure patterns into enforceable rules"
-        ],
+        "role": "Senior Software Engineer | AX Product Development Team",
         "projects": {
-          "hyundai": {
-            "title": "Hyundai Motor R&D data integration platform",
-            "description": "Ontology knowledge graph platform for R&D data. Owned frontend architecture and development from PoC through production.",
+          "aidd": {
+            "title": "Team AI development environment (AIDD)",
+            "role": "Design and build, used by a team of 10",
+            "period": "May 2026 – Present",
+            "description": "Once everyone on the team was writing code with an AI agent (Claude Code), the bottleneck moved to what surrounds the code: specs, review, and release to the client. I redesigned the team's development environment around those steps.",
             "bullets": [
-              "Led frontend delivery of the core product: ontology data mapping, graph visualization, and the GraphRAG streaming UI",
-              "Architected a graph visualization SDK shared across the company's GraphRAG products, with a core independent of any framework and a thin React adapter so each product plugs in its own data source",
-              "Evaluated Cytoscape.js and Sigma.js for drawing the whole graph at once, judged that dense graphs hide the relations users need, and moved to an exploration UX that starts from key nodes and expands only what users ask for",
-              "Kept d3-force for layout and wrote rendering and interaction directly on Canvas 2D, fitting nodes to the product and preserving layout on expansion so users keep their context",
-              "Decoupled the graph simulation from React through an imperative API and a Zustand store, eliminating React renders during animation",
-              "Owned release readiness in the client's secure network, covering service integrations, GitOps deployment on Harbor, Kubernetes, and ArgoCD, and SonarQube and Black Duck compliance"
+              "Put screen plans and API specs in one Notion document and made it the starting point for all work, so roles no longer wait on each other over separate documents. Screens without an API yet are built first against a mock API (MSW)",
+              "Split screen files from logic files to remove the step where developers rebuilt design mockups. Designers build screens directly in the production codebase with an AI agent, and developers only connect data and logic, so no screen is built twice",
+              "Let designers work in the service repository without knowing git: custom Claude Code skills handle everything from creating a workspace to opening the merge request, while Claude Code hooks and Jenkins CI checks block edits outside their scope, such as API code",
+              "Moved must-follow rules (no direct imports between features, file naming) from documents nobody could verify by hand into oxlint, and kept only folder-specific rules in each CLAUDE.md. Passing lint and type checks is the definition of done",
+              "Split review into two tracks when growing designer merge requests made developer review the new bottleneck. Changes to screen files only are approved automatically once checks pass; everything else is reviewed screen first, on a preview server that merges all open requests",
+              "Kept designs merged to main separate from production screens so unconfirmed work never reaches the client in the next deployment. Developers publish a screen once it is confirmed, and publishing is blocked while real data is not connected or issues remain open"
+            ]
+          },
+          "designSystem": {
+            "title": "Design system and frontend platform",
+            "role": "Design and development of EDS, the company design system used by 4 products",
+            "period": "Sep 2026 – Present",
+            "description": "A design system where people and AI agents read the same documentation and build screens the same way. Published to the internal npm registry and adopted as the company standard.",
+            "bullets": [
+              "Allowed only fixed options such as variant and size, with no className or style, so components look the same on every screen. Combinations that don't exist fail as type errors",
+              "Left easily missed accessibility behavior, such as focus movement and keyboard control, to Radix UI, and built styling on Tailwind CSS v4 and CSS variable tokens",
+              "Used role tokens instead of raw values for every color, so brand, success, warning, and error look the same on every screen, with names in property-role-emphasis-state order (e.g. bg-negative-solid-hover). People and AI agents pick colors by name, and changing a component's role switches its text, background, and border together",
+              "Published only versions that pass real browser tests (Vitest browser mode) and accessibility checks (axe-core), since one broken component breaks every product using it",
+              "Shipped the documentation and llms.txt inside the package so AI agents read the docs for the installed version, not the web version, along with a diagnostic skill that finds duplicated components",
+              "Merged each product's separate frontend into a monorepo and moved the build from CRA to Vite, cutting CI build time from 10 minutes to 1 to 2 minutes"
+            ]
+          },
+          "hyundai": {
+            "title": "Hyundai Motor R&D ontology AI platform",
+            "role": "Frontend lead (3 frontend engineers)",
+            "period": "Aug 2025 – Present",
+            "description": "A web service for R&D center staff that links research data scattered across departments through an ontology, so AI can answer based on those links. Started as a PoC and grew into the main project.",
+            "bullets": [
+              "Represented frontend in meetings with the R&D center to agree on requirements and schedule and estimate development time. Led 3 frontend engineers by dividing work by feature, and defined data models and API specs with the backend and AI teams",
+              "Built the knowledge graph visualization on Canvas 2D and d3-force so users can follow how research data connects. Hundreds of moving nodes redraw only the canvas with no React re-renders, and since thousands can't be read on one screen, the most connected nodes appear first and neighbors load on expansion",
+              "Separated the graph into an SDK with core, React binding, and style layers and published it to the internal npm registry, where the company's GraphRAG products share it",
+              "Replaced engineers' manual comparison of Excel files that differ by department with a web editor where they drag over cells in the displayed sheet. Column widths, row heights, and merged cells are carried over to CSS Grid so it looks like the original, and large sheets render only the visible area. Sole designer and developer",
+              "Cut first-screen JS requests from 160 to 29 by tuning chunk splitting, because HTTP/1.1 allows only 6 connections per origin, and added a check that fails the build above 25 requests per load. Also removed unused API requests on each screen and a CSS :has() selector that recalculated styles for the whole page",
+              "Integrated SSO, viewing procedures for encrypted and national core technology documents, and screen capture prevention to meet the client's security policy. Resolved code findings and vulnerable dependencies from the client's GitLab CI security scans (SonarQube, Black Duck) and critical vulnerabilities from image scans",
+              "Built the deployment setup for the client's closed network, from Docker image builds to rollout on the client's Kubernetes with Harbor and Argo CD. Environment variables are injected at runtime, so one image serves development, production, and trial without rebuilding"
+            ]
+          },
+          "naxis": {
+            "title": "NAXiS internal data platform, admin web",
+            "role": "Frontend design and development",
+            "period": "Jul 2025 – Present",
+            "description": "Admin web for the internal data platform that adds meaning and relationships to data. The Hyundai Motor R&D ontology platform is built on top of it.",
+            "bullets": [
+              "Proposed a feature that uploads data items in one Excel file instead of entering them one by one, then built both the screen and the server logic and verified it with about 140 tests. It previews what will be added, changed, or deleted, and stops if someone else changed the data in the meantime, preventing overwrites",
+              "Proposed a screen for following how data connects as a graph (the ontology map) and built it with React Flow, with the explored path shareable by URL. To keep nodes from shifting, it measures text width after fonts load (Canvas measureText), computes positions ahead of time with dagre and d3-force, and renders once"
             ]
           },
           "digitalTwin": {
-            "title": "Digital Twin Federation integrated portal",
-            "description": "Integrated portal for a national digital twin program under the Ministry of Science and ICT. Built over about two years as the sole full stack engineer on Next.js and NestJS.",
+            "title": "Federated digital twin portal",
+            "role": "National R&D program (Ministry of Science and ICT), sole designer and developer of the portal",
+            "period": "Jan 2024 – Present",
+            "description": "Service portal for FeDiT, a federated digital twin framework with 21 participating institutions. Owned the frontend (Next.js), BFF, and backend (NestJS, PostgreSQL).",
             "bullets": [
-              "Chose a rendering strategy per page (SSG, ISR, dynamic SSR, RSC), so pages behind permissions are never cached and notices stay fresh through revalidation by tag",
-              "Architected a Next.js BFF that holds tokens in HttpOnly cookies to prevent XSS token theft, with SameSite cookies and Origin checks guarding against CSRF",
-              "Unified separate auth systems across subprojects into a single shell and embedded partner research institutes' tools through iframes, coordinating integration directly with each institute",
-              "Designed RBAC with three roles and an organization model built around institutions, along with the admin console for users, notices, and boards"
+              "Connected 17 tools built separately by several institutions so they open from one portal, and unified their different logins into a single portal login",
+              "Put the Next.js server in place as a BFF so institutions' API keys never reach the browser: it checks login and permissions, then attaches the key and calls the API itself. Login tokens live only in HttpOnly cookies that scripts can't read, and every API is closed by default and opened by role (RBAC)",
+              "Split rendering by page, with SSG for the unchanging login page and SSR for notices and admin screens that need fresh data, and passed server data along with the TanStack Query cache to remove repeat requests",
+              "Released on GitHub as the main module of FeDiT, the program's open source deliverable"
             ]
           },
           "products": {
-            "title": "Company products (PMIS, NDX Cloud, and more)",
-            "pmisDescription": "Solution for managing project schedules, resources, and drawings.",
-            "pmisBullets": [
-              "Redesigned a tree of thousands of rows around lazy loading and virtual scrolling, cutting initial load from 12 seconds to 2 (about 80%)",
-              "Moved drawing uploads from serial to parallel with optimistic UI and rollback on failure, cutting 19 uploads from 4 minutes to 20 seconds"
-            ],
-            "ndxCloudDescription": "Cloud platform for managing large image datasets.",
-            "ndxCloudBullets": [
-              "Abstracted four levels of permissions (organization, project, site, dataset) into a single RBAC matrix, unifying access control across every screen",
-              "Optimized EXIF extraction to parse only the JPEG APP1 marker, cutting memory for 4,000 images from 20 GB to 800 MB",
-              "Designed direct uploads from the browser to S3 with presigned URLs, halving upload time from 20 minutes to 10 and cutting server load about 70%"
-            ]
+            "title": "Company products",
+            "items": {
+              "ndxCloud": {
+                "title": "NDX CLOUD",
+                "bullets": [
+                  "Replaced uploads that went through the server with direct uploads from the browser, cutting 4,000 drone photos from 20 minutes to 10 and server load by 70%. Coordinate extraction now reads only the first 200 KB of each photo, concurrently, cutting time from 6 min 40 s to 20 s and memory from 20 GB to 800 MB",
+                  "Moved member approval and credit top-ups, which the operations team did in Swagger, to an admin web. It wasn't assigned to me, but I built it first and maintained it for over a year"
+                ]
+              },
+              "pmis": {
+                "title": "PMIS",
+                "bullets": [
+                  "Cut WBS Gantt loading from 12 seconds to 2 by loading nodes on demand instead of all at once, and drawing uploads from 4 minutes to 20 seconds by running them in parallel"
+                ]
+              },
+              "viewer3d": {
+                "title": "3D viewer SDK",
+                "bullets": [
+                  "Built a viewer that opens BIM models (IFC, FBX, glTF, and more) in the browser and applied it to PMIS. Millions of building elements such as walls and columns are drawn with WebGPU instancing and GPU culling, 1 GB IFC files load over 3 times faster by splitting parsing across Web Workers, and a custom format (.ndx) makes files 1.2 to 5.4 times smaller"
+                ]
+              },
+              "epc": {
+                "title": "EPC",
+                "bullets": [
+                  "Separated the SVG 2D drawing viewer and markup from the main system, and synced selection with a partner's 3D viewer so 2D and 3D point to the same object"
+                ]
+              }
+            }
           }
         }
       },
@@ -117,24 +166,23 @@
         "location": "Vancouver, Canada",
         "role": "Web Developer",
         "bullets": [
-          "First and sole engineer at a clothing marketplace startup, owning stack selection, application architecture, deployment, and operations",
-          "Built a marketplace over multiple Shopify seller stores: products and orders stayed in each store, the platform owned discovery and purchase",
-          "Layered Instagram and TikTok Login Kit on Supabase Auth as the single identity provider, so social login shares one session model",
-          "Chose Shopify Payments over a custom gateway, keeping card data out of the platform while improving cart abandonment and transaction success"
-        ]
+          "Connected multiple seller stores into one marketplace by leaving products and orders in each seller's Shopify store and having the platform own only discovery and purchase",
+          "Consolidated authentication on Supabase Auth and connected Instagram and TikTok login, so users enter with a social account while sessions are managed in one place",
+          "Delegated payments to Shopify Payments instead of a custom integration, so the platform never handles card data directly"
+        ],
+        "description": "First engineer at a clothing marketplace startup. Solely responsible for stack selection, frontend architecture, deployment, and operations."
       },
       "iclinic": {
         "period": "Jul 2022 – Jun 2023",
         "company": "iClinic Systems Inc.",
         "location": "Vancouver, Canada",
-        "role": "Full Stack Developer",
+        "role": "Web Developer",
         "bullets": [
-          "Owned the full stack at an EMR (electronic medical records) SaaS startup: marketing site, internal admin portal, backend API, and AWS infrastructure",
-          "Designed and shipped the WebGL (Three.js) 3D marketing site solo, from concept through deployment",
-          "Built scroll and page transition animations with GSAP and Framer Motion",
-          "Designed and ran the HR and attendance admin portal for executives without a technical background, with screens that needed no training",
-          "Built the Express backend API, MongoDB schema, AWS infrastructure, and CI/CD pipeline"
-        ]
+          "Designed and ran an HR and attendance admin portal for its main users, executives without a technical background, with screens that needed no training",
+          "Designed the Express backend API and MongoDB schema behind the admin portal and marketing site, and built deployment on AWS with a CI/CD pipeline",
+          "Built the marketing site alone from design to deployment, with Three.js 3D and scroll interactions in GSAP and Framer Motion"
+        ],
+        "description": "EMR (electronic medical records) SaaS startup. Worked full stack across the internal admin portal, marketing site, backend API, and AWS infrastructure."
       },
       "catalx": {
         "period": "Jan 2021 – May 2022",
@@ -142,20 +190,23 @@
         "location": "Vancouver, Canada",
         "role": "Web Developer",
         "bullets": [
-          "Designed the React component architecture for a cryptocurrency exchange, separating shared components from screen code so new screens composed from existing pieces",
-          "Designed the credit card integration and built the crypto purchase flow from card authorization to asset credit",
-          "Fixed blank social previews for SPA links with Lambda@Edge, injecting Open Graph tags for each route at the CloudFront edge without changing how the app renders",
-          "Partnered with designers in Figma to reconcile design intent with implementation, component by component"
-        ]
+          "Designed the credit card integration so users can buy crypto directly by card, and built the purchase flow from payment approval to asset deposit",
+          "Fixed blank previews for SPA links shared on social media by adding Open Graph tags for each route in Lambda@Edge, without changing how the app renders"
+        ],
+        "description": "Cryptocurrency exchange startup. Drew the line between shared components and screen code so new screens are composed from existing components."
       }
     },
     "projects": {
-      "gantt": [
-        "Built and published an open source Gantt chart library for React 18 and 19 on npm, with no runtime dependencies beyond React and under 40 kB gzipped",
-        "Separated the chart's internal state from the consuming app's data ownership and isolated each instance in its own Zustand store, so every chart runs independently even on the same page",
-        "Implemented virtualization on both the row and time axes, adjusting the render range to scroll direction to keep DOM nodes to a minimum",
-        "Moved the task tree, schedule math, and dependency validation into a TypeScript core independent of React, so drag edits and hierarchy moves follow the same rules"
-      ]
+      "gantt": {
+        "role": "Open source on npm",
+        "period": "Mar 2025 – Present",
+        "description": "A React Gantt chart library for editing schedules by dragging bars. Supports React 18, React 19, and server rendering, with React as its only runtime dependency (32.5 kB gzipped).",
+        "bullets": [
+          "Virtualized rows, time cells, and dependency arrows so only the visible range is drawn and dragging stays smooth with many tasks, and replaced 1 million comparisons per frame at 1,000 tasks with Map lookups. Drag state lives in a Zustand store where bars, arrows, and headers subscribe only to their own values and move in the same frame",
+          "Fixed a bug where bars slipped by an hour on daylight saving changes because a day was counted as 1,440 minutes, using calendar units and UTC, and added regression tests",
+          "Set up CI to import the ESM and CJS builds and run server rendering on each before publishing to npm automatically. 8 releases in the two months after v1.0"
+        ]
+      }
     },
     "education": {
       "period": "Apr 2020",
