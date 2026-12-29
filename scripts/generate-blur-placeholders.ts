@@ -7,6 +7,7 @@ import {
   listPostSlugs,
   readPostSource,
 } from "@/app/[lang]/(main)/blog/_lib/post-files";
+import type { Placeholder } from "@/app/[lang]/(main)/blog/_lib/placeholders";
 
 const PLACEHOLDERS_FILE = path.join(
   POSTS_DIR,
@@ -15,13 +16,7 @@ const PLACEHOLDERS_FILE = path.join(
   "placeholders.json",
 );
 
-type PlaceholderEntry = {
-  blurDataURL: string;
-  width: number;
-  height: number;
-};
-
-async function createPlaceholder(url: string): Promise<PlaceholderEntry> {
+async function createPlaceholder(url: string): Promise<Placeholder> {
   const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
   const { base64, metadata } = await getPlaiceholder(
@@ -36,7 +31,7 @@ async function createPlaceholder(url: string): Promise<PlaceholderEntry> {
 }
 
 async function generatePlaceholders() {
-  const cache: Record<string, PlaceholderEntry> = await fs
+  const cache: Record<string, Placeholder> = await fs
     .readFile(PLACEHOLDERS_FILE, "utf-8")
     .then(JSON.parse)
     .catch(() => ({}));
@@ -59,7 +54,10 @@ async function generatePlaceholders() {
     }
   }
 
-  await fs.writeFile(PLACEHOLDERS_FILE, JSON.stringify(cache, null, 2));
+  const used = Object.fromEntries(
+    Object.entries(cache).filter(([url]) => urls.has(url)),
+  );
+  await fs.writeFile(PLACEHOLDERS_FILE, JSON.stringify(used, null, 2));
   console.log(`플레이스홀더 ${urls.size}개 확인 완료`);
 }
 

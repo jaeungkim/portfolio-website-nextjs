@@ -1,11 +1,6 @@
 import Image from "next/image";
 import type { MDXComponents } from "mdx/types";
-import placeholders from "@/app/[lang]/(main)/blog/_data/placeholders.json";
-
-const placeholderMap = placeholders as Record<
-  string,
-  { blurDataURL: string; width: number; height: number } | undefined
->;
+import { PLACEHOLDERS } from "@/app/[lang]/(main)/blog/_lib/placeholders";
 
 function BlurImage({
   url,
@@ -16,7 +11,7 @@ function BlurImage({
   alt: string;
   priority?: boolean;
 }) {
-  const entry = placeholderMap[url];
+  const entry = PLACEHOLDERS[url];
   if (!entry) {
     throw new Error(
       `No blur placeholder for ${url}. Run \`pnpm generate-placeholders\`.`,
