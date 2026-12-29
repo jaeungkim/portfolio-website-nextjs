@@ -6,7 +6,6 @@ import { setConsoleFunction } from "three";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import { Canvas, useThree } from "@react-three/fiber";
 import {
-  Html,
   OrbitControls,
   useAnimations,
   useGLTF,
@@ -58,13 +57,9 @@ function ModelScene() {
   );
 }
 
-function Loader() {
-  const { progress } = useProgress();
-  return (
-    <Html center>
-      <ModelLoader progress={progress} />
-    </Html>
-  );
+function ModelProgress() {
+  const { active, progress } = useProgress();
+  return active && <ModelLoader progress={progress} />;
 }
 
 const ModelBoundary = catchError(() => null);
@@ -91,7 +86,7 @@ export function ModelContent() {
           <StopRenderLoopInHiddenActivity />
           <ambientLight intensity={0.5} />
           <directionalLight position={[5, 10, 5]} intensity={1} />
-          <Suspense fallback={<Loader />}>
+          <Suspense>
             <ModelScene />
           </Suspense>
           <OrbitControls
@@ -101,6 +96,7 @@ export function ModelContent() {
             maxPolarAngle={Math.PI / 2}
           />
         </Canvas>
+        <ModelProgress />
       </ModelBoundary>
     </div>
   );
