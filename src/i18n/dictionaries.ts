@@ -1,6 +1,6 @@
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
-import { DEFAULT_LOCALE, LOCALES, hasLocale } from "@/i18n/config";
+import { hasLocale, languageAlternates } from "@/i18n/config";
 
 const dictionaries = {
   en: () => import("./dictionaries/en.json").then((module) => module.default),
@@ -20,10 +20,7 @@ export async function localeAlternates(path: string = "") {
 
   return {
     canonical: `/${locale}${path}`,
-    languages: {
-      ...Object.fromEntries(LOCALES.map((code) => [code, `/${code}${path}`])),
-      "x-default": `/${DEFAULT_LOCALE}${path}`,
-    },
+    languages: languageAlternates(path),
     types: { "application/rss+xml": "/rss.xml" },
   };
 }
