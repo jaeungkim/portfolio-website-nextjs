@@ -28,10 +28,7 @@ setConsoleFunction((type, message, ...params) => {
 
 useGLTF.preload(MODEL_PATH);
 
-// Next keeps a page you leave mounted inside a hidden <Activity>, and a hidden
-// canvas keeps rendering. R3F forwards Activity into the canvas, so this layout
-// effect cleans up on hide: the loop stops there and restarts when shown again.
-function PauseWhileHidden() {
+function StopRenderLoopInHiddenActivity() {
   const setFrameloop = useThree((state) => state.setFrameloop);
 
   useLayoutEffect(() => {
@@ -44,11 +41,9 @@ function PauseWhileHidden() {
 
 function ModelScene() {
   const size = useThree((state) => state.size);
-  const gltf = useGLTF(MODEL_PATH);
-  // useGLTF hands every caller one cached scene, and a three.js object can only
-  // sit in one scene. The hidden page's canvas and this one each need a copy.
-  const [scene] = useState(() => clone(gltf.scene));
-  const { actions } = useAnimations(gltf.animations, scene);
+  const sharedModel = useGLTF(MODEL_PATH);
+  const [sceneForThisCanvas] = useState(() => clone(sharedModel.scene));
+  const { actions } = useAnimations(sharedModel.animations, sceneForThisCanvas);
 
   useEffect(() => {
     Object.values(actions)[0]?.play();
@@ -56,7 +51,7 @@ function ModelScene() {
 
   return (
     <primitive
-      object={scene}
+      object={sceneForThisCanvas}
       scale={Math.min(size.width, size.height) / MODEL_SCALE_DIVISOR}
       position={MODEL_POSITION}
     />
@@ -93,7 +88,7 @@ export function ModelContent() {
             )
           }
         >
-          <PauseWhileHidden />
+          <StopRenderLoopInHiddenActivity />
           <ambientLight intensity={0.5} />
           <directionalLight position={[5, 10, 5]} intensity={1} />
           <Suspense fallback={<Loader />}>
