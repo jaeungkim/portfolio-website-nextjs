@@ -22,15 +22,6 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1200],
     minimumCacheTTL: 31536000,
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.jaeungkim.com",
-        port: "",
-        pathname: "/blog/**",
-        search: "",
-      },
-    ],
   },
 };
 
