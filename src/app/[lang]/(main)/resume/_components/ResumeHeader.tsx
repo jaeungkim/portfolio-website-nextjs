@@ -26,7 +26,6 @@ export async function ResumeHeader() {
             src="/images/profile.jpeg"
             alt={resume.photoAlt}
             fill
-            sizes="(min-width: 1024px) 176px, (min-width: 640px) 96px, 80px"
             className="object-cover"
             preload
           />

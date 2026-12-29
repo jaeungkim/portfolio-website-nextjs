@@ -24,7 +24,12 @@ export function IntroTitle({ text }: IntroTitleProps) {
 
   useEffect(() => {
     const node = containerRef.current;
-    if (!node) return;
+    if (
+      !node ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

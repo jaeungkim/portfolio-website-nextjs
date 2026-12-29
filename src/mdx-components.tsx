@@ -26,7 +26,6 @@ function BlurImage({
         height={entry.height}
         loading={priority ? "eager" : undefined}
         fetchPriority={priority ? "high" : undefined}
-        unoptimized
         className="block h-auto w-full"
         placeholder="blur"
         blurDataURL={entry.blurDataURL}

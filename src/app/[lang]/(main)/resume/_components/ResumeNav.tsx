@@ -9,56 +9,62 @@ interface ResumeNavProps {
 }
 
 const TOP_OFFSET_PX = 128;
+const PIN_TIMEOUT_MS = 1000;
+
+function isOnScreen(section: HTMLElement | null) {
+  if (!section) return false;
+  const { top, bottom } = section.getBoundingClientRect();
+  return bottom > 0 && top < window.innerHeight;
+}
 
 export function ResumeNav({ label, items }: ResumeNavProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const pinned = useRef(false);
+  const pinnedUntil = useRef(0);
 
   useEffect(() => {
     const sections = items.map((item) => document.getElementById(item.id));
     let frame = 0;
 
-    const update = () => {
-      frame = 0;
-      if (pinned.current) return;
+    const sectionAtScroll = () => {
       const atBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 1;
-      setActiveIndex(
-        atBottom
-          ? sections.length - 1
-          : Math.max(
-              0,
-              sections.findLastIndex(
-                (section) =>
-                  section &&
-                  section.getBoundingClientRect().top <= TOP_OFFSET_PX,
-              ),
+      return atBottom
+        ? sections.length - 1
+        : Math.max(
+            0,
+            sections.findLastIndex(
+              (section) =>
+                section && section.getBoundingClientRect().top <= TOP_OFFSET_PX,
             ),
-      );
+          );
     };
-    const onScroll = () => {
+    const update = (now: number) => {
+      frame = 0;
+      if (now < pinnedUntil.current) {
+        pinnedUntil.current = now + PIN_TIMEOUT_MS;
+      } else {
+        setActiveIndex(sectionAtScroll());
+      }
+    };
+    const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const releasePin = () => {
+      pinnedUntil.current = 0;
+      setActiveIndex((current) =>
+        isOnScreen(sections[current]) ? current : sectionAtScroll(),
+      );
+    };
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("scrollend", releasePin);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("scrollend", releasePin);
       window.cancelAnimationFrame(frame);
     };
   }, [items]);
-
-  function pin(index: number) {
-    pinned.current = true;
-    setActiveIndex(index);
-    const release = () => {
-      pinned.current = false;
-      window.removeEventListener("scrollend", release);
-    };
-    window.addEventListener("scrollend", release);
-    window.setTimeout(release, 1000);
-  }
 
   return (
     <nav aria-label={label} className="relative hidden lg:block">
@@ -78,7 +84,10 @@ export function ResumeNav({ label, items }: ResumeNavProps) {
             <li key={item.id} className="h-7">
               <a
                 href={`#${item.id}`}
-                onClick={() => pin(index)}
+                onClick={(event) => {
+                  pinnedUntil.current = event.timeStamp + PIN_TIMEOUT_MS;
+                  setActiveIndex(index);
+                }}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
                   "flex h-full items-center pl-4 text-sm transition-colors hover:text-foreground",

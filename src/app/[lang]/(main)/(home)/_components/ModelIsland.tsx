@@ -10,10 +10,6 @@ export const ModelIsland = dynamic(
     ),
   {
     ssr: false,
-    loading: () => (
-      <div className="absolute inset-0 grid place-items-center">
-        <ModelLoader />
-      </div>
-    ),
+    loading: () => <ModelLoader />,
   },
 );

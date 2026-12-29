@@ -19,9 +19,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    deviceSizes: [640, 828, 1080, 1200],
-    minimumCacheTTL: 31536000,
-    formats: ["image/avif", "image/webp"],
+    unoptimized: true,
   },
 };
 
