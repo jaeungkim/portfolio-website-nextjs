@@ -5,12 +5,7 @@ import {
   listPostSlugs,
   readPostSource,
 } from "@/app/[lang]/(main)/blog/_lib/post-files";
-import placeholders from "@/app/[lang]/(main)/blog/_data/placeholders.json";
-
-const placeholderMap = placeholders as Record<
-  string,
-  { width: number; height: number } | undefined
->;
+import { PLACEHOLDERS } from "@/app/[lang]/(main)/blog/_lib/placeholders";
 
 type Frontmatter = { title: string; date: string; summary: string };
 
@@ -24,7 +19,7 @@ async function readPost(slug: string) {
     throw new Error(`${slug}.mdx: date must be a valid, quoted YYYY-MM-DD`);
   }
   const url = extractImageUrls(content)[0];
-  const size = url ? placeholderMap[url] : undefined;
+  const size = url ? PLACEHOLDERS[url] : undefined;
   return {
     slug,
     ...(data as Frontmatter),
